@@ -1,0 +1,24 @@
+[package]
+name = "debug-injector"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.76"
+description = "Clean-room Rust reimplementation of the 'Final Debug Injector' Discord renderer DLL injector"
+license = "MIT OR Apache-2.0"
+
+[features]
+# Type-check the real Windows backend on a non-Windows host (no linking).
+wincheck = []
+
+[lib]
+name = "debug_injector"
+path = "src/lib.rs"
+
+[[bin]]
+name = "debug-injector"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
